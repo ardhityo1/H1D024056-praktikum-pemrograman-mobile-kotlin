@@ -83,6 +83,45 @@ Implementasi ada di `lib/modul3/` dan diuji melalui `test/modul3/`.
 | --- | --- | --- |
 | ![Login](screenshot/modul3/login.png) | ![Home](screenshot/modul3/home.png) | ![About](screenshot/modul3/about.png) |
 
+---
+
+## Modul 4 - REST API CodeIgniter 4
+
+Modul ini membuat backend TokoKita dengan CodeIgniter 4 dan MySQL:
+
+- Database `toko_api` berisi tabel `member`, `member_token`, dan `produk`
+- Registrasi dan login member dengan password hash serta token acak
+- CRUD produk melalui REST API
+- Format respons standar `{ code, status, data }`
+- Smoke test PowerShell untuk seluruh endpoint
+
+Source backend ada di `backend/toko-api/`, sedangkan skema database dan smoke
+test ada di `backend/database/` dan `backend/tests/`. Backend dijalankan dari
+`C:\xampp\htdocs\toko-api` (junction ke folder tersebut) pada
+`http://localhost/toko-api/public`.
+
+| Method | Endpoint | Keterangan |
+| --- | --- | --- |
+| POST | `/registrasi` | Registrasi member |
+| POST | `/login` | Login dan ambil token |
+| GET | `/produk` | Daftar produk |
+| POST | `/produk` | Tambah produk |
+| GET | `/produk/{id}` | Detail produk |
+| PUT | `/produk/{id}` | Ubah produk |
+| POST | `/produk/{id}/update` | Alias update |
+| DELETE | `/produk/{id}` | Hapus produk |
+
+Akun demo: **admin@admin.com / admin**.
+
+Setup lengkap dan dokumentasi endpoint ada di
+[`backend/toko-api/README.md`](backend/toko-api/README.md). Smoke test:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File backend\tests\api-smoke.ps1
+```
+
+![Respons API daftar produk](screenshot/modul4/api_produk.png)
+
 ### Menjalankan
 
 ```bash
