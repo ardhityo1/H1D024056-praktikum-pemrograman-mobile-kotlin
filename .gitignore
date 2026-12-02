@@ -1,15 +1,25 @@
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+packages/
+build/
+captures/
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
+.idea/
+.vscode/
+
+# Android/Java
+.gradle/
+local.properties
 .externalNativeBuild
 .cxx
-local.properties
+*.jks
+*.keystore
+
+# OS/editor
+.DS_Store
+Thumbs.db
+
+# OpenCode scratch
+.superpowers/
