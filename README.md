@@ -24,6 +24,36 @@ Implementasi ada di `lib/modul1/` dan diuji melalui `test/modul1/`.
 
 ![Modul 1 - Dasar Dart](screenshot/modul1/dart_basics.png)
 
+---
+
+## Modul 2 - Widget dan Desain Flutter
+
+Modul ini membahas widget dan dasar desain antarmuka Flutter:
+
+- `StatelessWidget` dan `StatefulWidget`
+- `MaterialApp`, `Scaffold`, `AppBar`, `Center`, dan `Text`
+- `Column` dan `Row`
+- `Form`, `TextFormField`, dan validasi input
+- `ListView` untuk menampilkan daftar produk
+
+Halaman yang tersedia:
+
+| Halaman | Deskripsi |
+| --- | --- |
+| Hello World | Contoh `StatelessWidget` pertama |
+| Column | Menyusun widget secara vertikal |
+| Row | Menyusun widget secara horizontal |
+| Form Produk | Input nama, harga, dan deskripsi produk |
+| Daftar Produk | `ListView` berisi tiga produk contoh |
+
+Implementasi ada di `lib/modul2/` dan diuji melalui `test/modul2/`.
+Kode form juga menggunakan kembali validasi dan format Rupiah dari
+`lib/modul2/product_data.dart`.
+
+| Menu Modul 2 | Form Produk | Daftar Produk |
+| --- | --- | --- |
+| ![Menu Modul 2](screenshot/modul2/menu.png) | ![Form Produk](screenshot/modul2/form_produk.png) | ![Daftar Produk](screenshot/modul2/daftar_produk.png) |
+
 ### Menjalankan
 
 ```bash
