@@ -122,11 +122,70 @@ powershell -ExecutionPolicy Bypass -File backend\tests\api-smoke.ps1
 
 ![Respons API daftar produk](screenshot/modul4/api_produk.png)
 
+---
+
+## Modul 5 - Aplikasi CRUD TokoKita
+
+Modul ini menyatukan seluruh materi menjadi aplikasi TokoKita yang memakai
+REST API Modul 4 secara langsung:
+
+- Registrasi member dan login dengan penyimpanan token di `shared_preferences`
+- Pemeriksaan token saat aplikasi dibuka: langsung ke daftar produk atau login
+- Daftar produk dari API dengan indikator loading, pesan error, dan pull-to-refresh
+- Tambah, ubah, dan hapus produk beserta konfirmasi dan dialog berhasil/gagal
+- Logout yang menghapus token dan kembali ke halaman login
+- Validator form yang dipakai ulang oleh halaman login, registrasi, dan produk
+
+Struktur kode utama:
+
+| Folder | Isi |
+| --- | --- |
+| `lib/bloc/` | `LoginBloc`, `RegistrasiBloc`, `LogoutBloc`, `ProdukBloc` |
+| `lib/helpers/` | `Api`, `ApiUrl`, `UserInfo`, `AppException`, validator, format Rupiah |
+| `lib/model/` | `Login`, `Registrasi`, `Produk` |
+| `lib/ui/` | Halaman login, registrasi, daftar, form, dan detail produk |
+| `lib/widget/` | `SuccessDialog` dan `WarningDialog` |
+
+`ApiUrl` memakai `http://10.0.2.2/toko-api/public` untuk emulator Android dan
+`http://localhost/toko-api/public` untuk web. Nilainya bisa diganti saat build:
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://192.168.1.10/toko-api/public
+```
+
+Backend sudah mengaktifkan CORS untuk `http://localhost:8090`, sehingga aplikasi
+web dapat dijalankan dengan:
+
+```bash
+flutter run -d chrome --web-port 8090
+```
+
+Akun demo: **admin@admin.com / admin**. Alur CRUD sudah diuji end-to-end lewat
+Flutter web ke API asli (registrasi, login, tambah, ubah, hapus, dan logout).
+
+| Login | Registrasi |
+| --- | --- |
+| ![Login TokoKita](screenshot/modul5/login.png) | ![Registrasi TokoKita](screenshot/modul5/registrasi.png) |
+
+| Daftar Produk | Tambah Produk | Detail Produk |
+| --- | --- | --- |
+| ![Daftar Produk](screenshot/modul5/list.png) | ![Tambah Produk](screenshot/modul5/form.png) | ![Detail Produk](screenshot/modul5/detail.png) |
+
 ### Menjalankan
+
+Pastikan Apache dan MySQL XAMPP berjalan, database `toko_api` sudah dibuat, dan
+backend tersedia di `http://localhost/toko-api/public`.
 
 ```bash
 flutter pub get
 flutter run
+```
+
+Untuk emulator Android, alamat API otomatis memakai `10.0.2.2`. Untuk web,
+jalankan di port 8090 agar sesuai konfigurasi CORS backend:
+
+```bash
+flutter run -d chrome --web-port 8090
 ```
 
 ### Pengujian
@@ -134,4 +193,5 @@ flutter run
 ```bash
 flutter analyze
 flutter test
+powershell -ExecutionPolicy Bypass -File backend\tests\api-smoke.ps1
 ```

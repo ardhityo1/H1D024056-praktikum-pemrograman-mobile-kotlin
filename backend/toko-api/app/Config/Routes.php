@@ -16,3 +16,5 @@ $routes->group('produk', static function ($routes) {
     $routes->post('(:segment)/update', 'ProdukController::ubah/$1');
     $routes->delete('(:segment)', 'ProdukController::hapus/$1');
 });
+
+$routes->options('(:any)', static fn () => service('response')->setStatusCode(204));

@@ -91,6 +91,18 @@ powershell -ExecutionPolicy Bypass -File backend\tests\api-smoke.ps1
 Script akan menguji registrasi, login (termasuk password salah), CRUD produk,
 dan alias update. Script keluar dengan kode 1 jika ada check yang gagal.
 
+## CORS
+
+CORS diaktifkan melalui filter `cors` di `app/Config/Filters.php` dengan origin
+yang diizinkan di `app/Config/Cors.php`:
+
+- `http://localhost:8090`
+- `http://127.0.0.1:8090`
+- `http://localhost:8080`
+
+Route `OPTIONS` catch-all disediakan agar preflight request dari Flutter web
+mendapat respons 204 dengan header CORS yang benar.
+
 ## Akun Demo
 
 - Email: `admin@admin.com`
