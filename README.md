@@ -54,6 +54,35 @@ Kode form juga menggunakan kembali validasi dan format Rupiah dari
 | --- | --- | --- |
 | ![Menu Modul 2](screenshot/modul2/menu.png) | ![Form Produk](screenshot/modul2/form_produk.png) | ![Daftar Produk](screenshot/modul2/daftar_produk.png) |
 
+---
+
+## Modul 3 - Routes, Side Menu, Login, dan Local Storage
+
+Modul ini membahas navigasi dan penyimpanan data lokal:
+
+- `Navigator` dan named routes (`/login`, `/home`, `/about`)
+- Halaman login dengan validasi username dan password
+- Penyimpanan username menggunakan `shared_preferences`
+- Halaman home yang membaca username dari local storage
+- Side menu (`Drawer`) berisi Home, About, dan Logout
+- Dialog berhasil/gagal login dan logout
+
+Akun demo: **admin / admin**.
+
+Alur aplikasi:
+
+1. Aplikasi dibuka pada halaman login.
+2. Login berhasil menyimpan username ke `shared_preferences` dan
+   menampilkan dialog "Anda berhasil login".
+3. Home menampilkan "Selamat datang, admin" dari data lokal.
+4. Side menu membuka halaman About atau melakukan logout.
+
+Implementasi ada di `lib/modul3/` dan diuji melalui `test/modul3/`.
+
+| Login | Home | About |
+| --- | --- | --- |
+| ![Login](screenshot/modul3/login.png) | ![Home](screenshot/modul3/home.png) | ![About](screenshot/modul3/about.png) |
+
 ### Menjalankan
 
 ```bash
